@@ -1,0 +1,313 @@
+.dashboard-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 20px;
+  background: #f9fafc;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  font-family: Arial, sans-serif;
+}
+
+/* Header with pyramid alignment */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+/* Centered Dashboard title */
+.header h2 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 20px;
+  color: #333;
+  text-align: center;
+}
+
+/* Welcome text left */
+.welcome {
+  font-size: 15px;
+  color: #444;
+}
+
+/* Logout button right */
+.btn.logout {
+  background: #555;
+  color: white;
+}
+.btn.logout:hover {
+  background: #333;
+}
+
+.welcome p {
+  margin: 0;
+  font-size: 15px;
+  color: #444;
+}
+
+/* Table */
+.table-container {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.artikuj-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.artikuj-table th,
+.artikuj-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.artikuj-table th {
+  background: #0077cc;
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.artikuj-table td {
+  font-size: 14px;
+  color: #333;
+}
+
+.artikuj-table tr:hover {
+  background: #f1f9ff;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Buttons */
+.btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.btn.edit {
+  background: #ffcc00;
+  color: #333;
+}
+.btn.edit:hover {
+  background: #e6b800;
+}
+
+.btn.delete {
+  background: #ff4444;
+  color: white;
+}
+.btn.delete:hover {
+  background: #cc0000;
+}
+
+.btn.add {
+  background: #28a745;
+  color: white;
+  font-weight: bold;
+}
+.btn.add:hover {
+  background: #218838;
+}
+
+/* Modal popup adjustments */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 18px 20px;       /* smaller padding for shorter modal */
+  border-radius: 12px;
+  width: 350px;             /* slightly wider */
+  max-width: 90%;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;                 /* reduce vertical gap */
+  font-size: 12px;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  font-size: 16px;
+  text-align: center;
+  color: #333;
+}
+
+/* Form Fields adjustments */
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;                 /* reduce spacing */
+}
+
+.modal-content label {
+  font-weight: 600;
+  color: #555;
+  font-size: 12px;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="number"],
+.modal-content input[type="date"],
+.modal-content select {
+  padding: 6px 8px;         /* slightly smaller */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #fafafa;
+  color: #333;
+  transition: all 0.2s ease;
+}
+
+/* Highlighted fields: Emertimi, Njesia, Barkod */
+.modal-content input[name="emertimi"],
+.modal-content input[name="njesia"],
+.modal-content input[name="barkod"] {
+  padding: 7px 10px;
+  font-size: 13px;
+  border-radius: 10px;
+  background-color: #f5f5f5;
+  color: #222;
+}
+
+/* Remove focus highlight */
+.modal-content input:focus,
+.modal-content select:focus {
+  outline: none;
+  box-shadow: none;
+  border-color: #ccc;
+  background-color: #fff;
+}
+/* Search bar */
+.search-container {
+  position: relative;
+  margin: 10px 0 15px 0;
+  width: 250px;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 6px 30px 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.search-container .search-icon {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+
+/* Checkbox / radio */
+.modal-content input[type="checkbox"],
+.modal-content input[type="radio"] {
+  transform: scale(1.2);
+  margin-right: 6px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* Radio / Checkbox groups */
+.radio-group, .checkbox-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+.radio-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+
+/* Modal Buttons */
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;           /* slightly smaller margin */
+}
+
+.modal-actions .btn {
+  flex: 1;
+  font-size: 12px;
+  padding: 5px 8px;           /* slightly smaller */
+  border-radius: 6px;
+}
+
+/* Brighter Yes/No buttons */
+.modal-actions .btn.add {
+  background-color: #38b000;
+  color: white;
+}
+.modal-actions .btn.add:hover {
+  background-color: #2d9000;
+}
+
+.modal-actions .btn.delete {
+  background-color: #ff6b6b;
+  color: white;
+}
+.modal-actions .btn.delete:hover {
+  background-color: #e04f4f;
+}
+
+.modal-actions .btn:first-child {
+  margin-right: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 90%;
+    padding: 16px 18px;
+    font-size: 11px;
+  }
+  .modal-actions .btn {
+    font-size: 11px;
+    padding: 5px 6px;
+  }
+  /* Header title responsive */
+  .header h2 {
+    position: static;
+    transform: none;
+    text-align: center;
+    margin: 0 auto;
+  }
+}

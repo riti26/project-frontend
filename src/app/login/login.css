@@ -1,0 +1,118 @@
+/* Reset and ensure full-screen, no scrollbars */
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* remove page scrollbars */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #e6f0ff; /* super light blue */
+  box-sizing: border-box;
+}
+
+/* Full-screen wrapper using viewport height */
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* full viewport height */
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Card container */
+.login-card {
+  background: #ffffff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  box-sizing: border-box;
+
+  /* Ensure card never exceeds viewport */
+  max-height: calc(100vh - 40px); /* viewport minus small margin */
+  overflow-y: auto; /* internal scroll if content overflows */
+}
+
+/* Heading */
+.login-card h2 {
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Form group */
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #555;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Inputs */
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+  background-color: #f9fbff;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #6c63ff;
+  box-shadow: 0 0 5px rgba(108, 99, 255, 0.3);
+}
+
+/* Error message */
+.error {
+  color: #ff4d4f;
+  font-size: 13px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+/* Login Button */
+.btn-login {
+  width: 100%;
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: bold;
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-login:hover {
+  background: #5848d3;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+  .login-card {
+    padding: 25px 15px;
+  }
+  .btn-login {
+    font-size: 15px;
+  }
+  .form-group input {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+}

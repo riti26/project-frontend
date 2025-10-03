@@ -1,0 +1,185 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="header">
+    <span class="welcome">Welcome, <strong>{{ role }}</strong></span>
+    <h2>Dashboard</h2>
+    <button (click)="logout()" class="btn logout">Logout</button>
+  </div>
+
+  <!-- Artikuj Table -->
+  <div class="table-container">
+    <h3>Lista e Artikujve</h3>
+
+    <!-- Search bar -->
+    <div class="search-container">
+      <input
+        type="text"
+        placeholder="Kërko me emërtim..."
+        [(ngModel)]="searchText"
+        (ngModelChange)="filterArtikuj()"
+      />
+      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14">
+        <path fill="gray" d="M21.71 20.29l-3.388-3.388a8.5 8.5 0 10-1.414 1.414l3.388 3.388a1 1 0 001.414-1.414zM10.5 17a6.5 6.5 0 110-13 6.5 6.5 0 010 13z"/>
+      </svg>
+    </div>
+
+    <table class="artikuj-table">
+      <thead>
+        <tr>
+          <th>Emërtimi</th>
+          <th>Njesia</th>
+          <th>Data Skadencës</th>
+          <th>Cmimi</th>
+          <th>Lloji</th>
+          <th>Ka TVSH</th>
+          <th>Tipi</th>
+          <th>Barkod</th>
+          <th *ngIf="authService.isAdmin() || authService.isOperator()">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of filteredArtikuj">
+          <td>{{ a.emertimi }}</td>
+          <td>{{ a.njesia }}</td>
+          <td>{{ a.dataSkadences }}</td>
+          <td>{{ a.cmimi | currency:'EUR' }}</td>
+          <td>{{ a.lloj }}</td>
+          <td>{{ a.kaTvsh ? 'Po' : 'Jo' }}</td>
+          <td>{{ a.tipi }}</td>
+          <td>{{ a.barkod }}</td>
+          <td class="actions">
+            <button *ngIf="authService.isAdmin()" class="btn edit" (click)="openEditForm(a)">Update</button>
+            <button *ngIf="authService.isAdmin()" class="btn delete" (click)="deleteArtikull(a.id)">Fshij</button>
+            <button *ngIf="authService.isOperator()" class="btn add" (click)="openAddForm()">+ Shto</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Add Artikull Modal -->
+  <div class="modal" *ngIf="showAddForm">
+    <div class="modal-content">
+      <h3>Shto Artikull</h3>
+      <form (ngSubmit)="addArtikull()">
+        <div class="form-group">
+          <label>Emërtimi</label>
+          <input type="text" [(ngModel)]="newArtikull.emertimi" name="emertimi" required />
+        </div>
+        <div class="form-group">
+          <label>Njesia</label>
+          <input type="text" [(ngModel)]="newArtikull.njesia" name="njesia" required />
+        </div>
+        <div class="form-group">
+          <label>Data Skadencës</label>
+          <input type="date" [(ngModel)]="newArtikull.dataSkadences" name="dataSkadences" />
+        </div>
+        <div class="form-group">
+          <label>Cmimi</label>
+          <input type="text" [(ngModel)]="newArtikull.cmimi" name="cmimi" 
+                 (keydown)="preventInvalidNumber($event)" required />
+        </div>
+
+        <div class="form-group">
+          <label>Lloji</label>
+          <div class="radio-group">
+            <label>
+              <input type="radio" name="lloj" [(ngModel)]="newArtikull.lloj" value="Importuar" /> Importuar
+            </label>
+            <label>
+              <input type="radio" name="lloj" [(ngModel)]="newArtikull.lloj" value="Vendi" /> Vendi
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Ka TVSH</label>
+          <input type="checkbox" [(ngModel)]="newArtikull.kaTvsh" name="kaTvsh" />
+        </div>
+
+        <div class="form-group">
+          <label>Tipi</label>
+          <select [(ngModel)]="newArtikull.tipi" name="tipi" required>
+            <option value="Ushqimore">Ushqimore</option>
+            <option value="Bulmet">Bulmet</option>
+            <option value="Pije">Pije</option>
+            <option value="Embelsire">Embelsire</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Barkod</label>
+          <input type="text" [(ngModel)]="newArtikull.barkod" name="barkod" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn add">Shto</button>
+          <button type="button" class="btn delete" (click)="closeAddForm()">Anulo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Artikull Modal -->
+  <div class="modal" *ngIf="showEditForm">
+    <div class="modal-content">
+      <h3>Edit Artikull</h3>
+      <form (ngSubmit)="updateArtikull()">
+        <div class="form-group">
+          <label>Emërtimi</label>
+          <input type="text" [(ngModel)]="selectedArtikull.emertimi" name="emertimi" required />
+        </div>
+        <div class="form-group">
+          <label>Njesia</label>
+          <input type="text" [(ngModel)]="selectedArtikull.njesia" name="njesia" required />
+        </div>
+        <div class="form-group">
+          <label>Data Skadencës</label>
+          <input type="date" [(ngModel)]="selectedArtikull.dataSkadences" name="dataSkadences" />
+        </div>
+        <div class="form-group">
+          <label>Cmimi</label>
+          <input type="text" [(ngModel)]="selectedArtikull.cmimi" name="cmimi" 
+                 (keydown)="preventInvalidNumber($event)" required />
+        </div>
+
+        <div class="form-group">
+          <label>Lloji</label>
+          <div class="radio-group">
+            <label>
+              <input type="radio" name="lloj" [(ngModel)]="selectedArtikull.lloj" value="Importuar" /> Importuar
+            </label>
+            <label>
+              <input type="radio" name="lloj" [(ngModel)]="selectedArtikull.lloj" value="Vendi" /> Vendi
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Ka TVSH</label>
+          <input type="checkbox" [(ngModel)]="selectedArtikull.kaTvsh" name="kaTvsh" />
+        </div>
+
+        <div class="form-group">
+          <label>Tipi</label>
+          <select [(ngModel)]="selectedArtikull.tipi" name="tipi" required>
+            <option value="Ushqimore">Ushqimore</option>
+            <option value="Bulmet">Bulmet</option>
+            <option value="Pije">Pije</option>
+            <option value="Embelsire">Embelsire</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Barkod</label>
+          <input type="text" [(ngModel)]="selectedArtikull.barkod" name="barkod" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn add">Ruaj</button>
+          <button type="button" class="btn delete" (click)="closeEditForm()">Anulo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
